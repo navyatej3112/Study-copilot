@@ -1,5 +1,7 @@
 # Study Copilot
 
+> See the [root README](../README.md) for the full project overview.
+
 A focus-session dashboard with Pomodoro timer, tasks, and session notes. Built with Next.js, TypeScript, Tailwind, shadcn/ui, Prisma, and PostgreSQL (Neon).
 
 ![Dashboard](./Homepage.png)
