@@ -1,0 +1,51 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Task {
+  id        String   @id @default(cuid())
+  title     String
+  status    TaskStatus @default(TODO)
+  priority  TaskPriority @default(MEDIUM)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+enum TaskStatus {
+  TODO
+  DOING
+  DONE
+}
+
+enum TaskPriority {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+model Session {
+  id            String   @id @default(cuid())
+  label         String?
+  focusMinutes  Int
+  breakMinutes  Int
+  startedAt     DateTime
+  endedAt       DateTime
+  notes         String?
+  breakCount    Int      @default(0)
+  createdAt     DateTime @default(now())
+}
+
+model Playlist {
+  id     String @id @default(cuid())
+  label  String
+  url    String
+  order  Int    @default(0)
+}
